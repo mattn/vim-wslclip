@@ -13,18 +13,20 @@ endif
 let g:loaded_wslclip = 1
 
 function! s:copy(type) abort
-  let save = [getreg('"'), getregtype('"')]
+  let save_reg = [getreg('"'), getregtype('"')]
+  let save_pos = getpos('.')
   try
     if a:type ==# 'V' || a:type ==# 'line'
       silent normal! `[V`]y
     elseif a:type ==# "\<C-v>" || a:type ==# 'block'
-      silent normal! `[\<C-v>`]y
+      silent execute "normal! `[\<C-v>`]y"
     else
       silent normal! `[v`]y
     endif
     call system('wl-copy', @")
   finally
-    call setreg('"', save[0], save[1])
+    call setreg('"', save_reg[0], save_reg[1])
+    call setpos('.', save_pos)
   endtry
 endfunction
 
