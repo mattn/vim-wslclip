@@ -16,9 +16,11 @@ function! s:copy(type) abort
   let save_reg = [getreg('"'), getregtype('"')]
   let save_pos = getpos('.')
   try
-    if a:type ==# 'V' || a:type ==# 'line'
+    if a:type ==# 'v' || a:type ==# 'V' || a:type ==# "\<C-v>"
+      silent normal! gvy
+    elseif a:type ==# 'line'
       silent normal! `[V`]y
-    elseif a:type ==# "\<C-v>" || a:type ==# 'block'
+    elseif a:type ==# 'block'
       silent execute "normal! `[\<C-v>`]y"
     else
       silent normal! `[v`]y
